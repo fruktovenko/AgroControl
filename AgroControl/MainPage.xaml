@@ -28,7 +28,6 @@
                 TextColor="#9AAA9B"
                 HorizontalOptions="Center" />
 
-            <!-- Статус системы -->
             <Border
                 BackgroundColor="#203326"
                 Stroke="#304A36"
@@ -63,7 +62,8 @@
                 <Grid ColumnDefinitions="*,Auto">
                     <Label Text="Температура воздуха" FontSize="13"
                            TextColor="#A9B9AA" VerticalOptions="Center" />
-                    <Label Grid.Column="1" Text="24 °C" FontSize="17"
+                    <Label x:Name="TemperatureLabel" Grid.Column="1"
+                           Text="24 °C" FontSize="17"
                            FontAttributes="Bold" TextColor="#E4F0E5" />
                 </Grid>
             </Border>
@@ -74,7 +74,8 @@
                 <Grid ColumnDefinitions="*,Auto">
                     <Label Text="Влажность воздуха" FontSize="13"
                            TextColor="#A9B9AA" VerticalOptions="Center" />
-                    <Label Grid.Column="1" Text="58 %" FontSize="17"
+                    <Label x:Name="AirHumidityLabel" Grid.Column="1"
+                           Text="58 %" FontSize="17"
                            FontAttributes="Bold" TextColor="#E4F0E5" />
                 </Grid>
             </Border>
@@ -85,7 +86,8 @@
                 <Grid ColumnDefinitions="*,Auto">
                     <Label Text="Влажность почвы" FontSize="13"
                            TextColor="#A9B9AA" VerticalOptions="Center" />
-                    <Label Grid.Column="1" Text="42 %" FontSize="17"
+                    <Label x:Name="SoilMoistureLabel" Grid.Column="1"
+                           Text="42 %" FontSize="17"
                            FontAttributes="Bold" TextColor="#E4F0E5" />
                 </Grid>
             </Border>
@@ -96,7 +98,20 @@
                 <Grid ColumnDefinitions="*,Auto">
                     <Label Text="Уровень воды" FontSize="13"
                            TextColor="#A9B9AA" VerticalOptions="Center" />
-                    <Label Grid.Column="1" Text="75 %" FontSize="17"
+                    <Label x:Name="WaterLevelLabel" Grid.Column="1"
+                           Text="75 %" FontSize="17"
+                           FontAttributes="Bold" TextColor="#E4F0E5" />
+                </Grid>
+            </Border>
+
+            <!-- pH -->
+            <Border BackgroundColor="#1B261E" Stroke="#2C3B30"
+                    StrokeShape="RoundRectangle 10" Padding="12">
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="Кислотность почвы (pH)" FontSize="13"
+                           TextColor="#A9B9AA" VerticalOptions="Center" />
+                    <Label x:Name="SoilPhLabel" Grid.Column="1"
+                           Text="6,5" FontSize="17"
                            FontAttributes="Bold" TextColor="#E4F0E5" />
                 </Grid>
             </Border>
@@ -116,13 +131,14 @@
 
                 <VerticalStackLayout Spacing="8">
                     <Label
+                        x:Name="PumpStatusLabel"
                         Text="Насос выключен"
                         FontSize="13"
                         TextColor="#A9B9AA"
                         HorizontalOptions="Center" />
 
                     <Button
-                        x:Name="CounterBtn"
+                        x:Name="PumpButton"
                         Text="Включить полив"
                         FontSize="15"
                         FontAttributes="Bold"
@@ -130,7 +146,7 @@
                         BackgroundColor="#347A46"
                         CornerRadius="10"
                         HeightRequest="44"
-                        Clicked="OnCounterClicked" />
+                        Clicked="OnPumpClicked" />
                 </VerticalStackLayout>
             </Border>
 
