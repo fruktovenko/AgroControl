@@ -1,39 +1,45 @@
-﻿namespace AgroControl._services_;
+using AgroControl._models_;
 
-public class SensorSimulator
+namespace AgroControl._services_;
+
+public sealed class SensorSimulator
 {
     private readonly Random _random = new();
 
     public double Temperature { get; private set; } = 24.0;
     public double AirHumidity { get; private set; } = 58.0;
     public double SoilMoisture { get; private set; } = 42.0;
-    public double WaterLevel { get; private set; } = 75.0;
-    public double SoilPh { get; private set; } = 6.5;
-
+    public bool Motion { get; private set; }
     public bool IsPumpOn { get; set; }
+    public bool IsLampOn { get; set; }
+    public int LampBrightness { get; set; } = 100;
 
     public void Update()
     {
         Temperature = ChangeValue(Temperature, 0.2, 15, 35);
-        AirHumidity = ChangeValue(AirHumidity, 1.0, 20, 90);
-        SoilPh = ChangeValue(SoilPh, 0.03, 4.0, 8.0);
+        AirHumidity = ChangeValue(AirHumidity, 0.8, 20, 90);
 
         if (IsPumpOn)
-        {
-            SoilMoisture += 1.2;
-            WaterLevel -= 0.8;
-        }
+            SoilMoisture += 0.6;
         else
-        {
-            SoilMoisture -= 0.15;
-        }
+            SoilMoisture -= 0.08;
 
         SoilMoisture = Math.Clamp(SoilMoisture, 0, 100);
-        WaterLevel = Math.Clamp(WaterLevel, 0, 100);
-
-        if (WaterLevel <= 0)
-            IsPumpOn = false;
+        Motion = _random.Next(0, 12) == 0;
     }
+
+    public SensorData ToSensorData() => new()
+    {
+        Temperature = Temperature,
+        AirHumidity = AirHumidity,
+        SoilMoisture = SoilMoisture,
+        Motion = Motion,
+        PumpOn = IsPumpOn,
+        LampOn = IsLampOn,
+        LampBrightness = LampBrightness,
+        LastUpdate = DateTimeOffset.Now,
+        Connected = true
+    };
 
     private double ChangeValue(double value, double step, double min, double max)
     {

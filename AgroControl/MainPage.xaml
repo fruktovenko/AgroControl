@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
@@ -7,149 +7,106 @@
 
     <ScrollView>
         <VerticalStackLayout Padding="20,16" Spacing="10">
+            <Image Source="sunflower.png" HeightRequest="76" WidthRequest="76"
+                   Aspect="AspectFit" HorizontalOptions="Center" />
+            <Label Text="AgroControl" FontSize="25" FontAttributes="Bold"
+                   TextColor="#E4F0E5" HorizontalOptions="Center" />
+            <Label Text="Умный уход за растениями" FontSize="13"
+                   TextColor="#9AAA9B" HorizontalOptions="Center" />
 
-            <Image
-                Source="sunflower.png"
-                HeightRequest="76"
-                WidthRequest="76"
-                Aspect="AspectFit"
-                HorizontalOptions="Center" />
-
-            <Label
-                Text="AgroControl"
-                FontSize="25"
-                FontAttributes="Bold"
-                TextColor="#E4F0E5"
-                HorizontalOptions="Center" />
-
-            <Label
-                Text="Умный уход за растениями"
-                FontSize="13"
-                TextColor="#9AAA9B"
-                HorizontalOptions="Center" />
-
-            <Border
-                BackgroundColor="#203326"
-                Stroke="#304A36"
-                StrokeShape="RoundRectangle 10"
-                Padding="10">
-
+            <Border BackgroundColor="#203326" Stroke="#304A36"
+                    StrokeShape="RoundRectangle 10" Padding="10">
                 <HorizontalStackLayout Spacing="8">
-                    <Ellipse
-                        WidthRequest="8"
-                        HeightRequest="8"
-                        Fill="#65C879"
-                        VerticalOptions="Center" />
-
-                    <Label
-                        Text="Система готова"
-                        FontSize="13"
-                        TextColor="#B9E6BF"
-                        VerticalOptions="Center" />
+                    <Ellipse x:Name="ConnectionIndicator" WidthRequest="8" HeightRequest="8"
+                             Fill="#D6A64B" VerticalOptions="Center" />
+                    <Label x:Name="ConnectionStatusLabel" Text="Работа в режиме симулятора"
+                           FontSize="13" TextColor="#D8C18D" VerticalOptions="Center" />
                 </HorizontalStackLayout>
             </Border>
 
-            <Label
-                Text="Показатели"
-                FontSize="19"
-                FontAttributes="Bold"
-                TextColor="#E4F0E5"
-                Margin="0,4,0,0" />
+            <Label Text="Источник данных" FontSize="17" FontAttributes="Bold"
+                   TextColor="#E4F0E5" Margin="0,4,0,0" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                <Button x:Name="SimulatorModeButton" Grid.Column="0" Text="Симулятор"
+                        BackgroundColor="#347A46" TextColor="White" CornerRadius="9"
+                        Clicked="OnSimulatorModeClicked" />
+                <Button x:Name="ServerModeButton" Grid.Column="1" Text="Сервер"
+                        BackgroundColor="#26352A" TextColor="#B9C8BA" CornerRadius="9"
+                        Clicked="OnServerModeClicked" />
+            </Grid>
+            <VerticalStackLayout x:Name="ServerSettingsLayout" IsVisible="False" Spacing="6">
+                <Label Text="Адрес сервера" FontSize="12" TextColor="#A9B9AA" />
+                <Entry x:Name="ServerUrlEntry" Text="http://192.168.137.1:5000"
+                       Placeholder="http://адрес-компьютера:5000"
+                       Keyboard="Url" TextColor="#E4F0E5" PlaceholderColor="#718174"
+                       BackgroundColor="#1B261E" />
+                <Button Text="Подключиться" Clicked="OnConnectClicked"
+                        BackgroundColor="#347A46" TextColor="White" CornerRadius="9" />
+                <Label Text="Укажи IP компьютера, на котором запущен AgroControl.Server."
+                       FontSize="11" TextColor="#849586" />
+            </VerticalStackLayout>
 
-            <!-- Температура -->
-            <Border BackgroundColor="#1B261E" Stroke="#2C3B30"
-                    StrokeShape="RoundRectangle 10" Padding="12">
+            <Label Text="Показатели" FontSize="19" FontAttributes="Bold"
+                   TextColor="#E4F0E5" Margin="0,4,0,0" />
+
+            <Border BackgroundColor="#1B261E" Stroke="#2C3B30" StrokeShape="RoundRectangle 10" Padding="12">
                 <Grid ColumnDefinitions="*,Auto">
-                    <Label Text="Температура воздуха" FontSize="13"
-                           TextColor="#A9B9AA" VerticalOptions="Center" />
-                    <Label x:Name="TemperatureLabel" Grid.Column="1"
-                           Text="24 °C" FontSize="17"
-                           FontAttributes="Bold" TextColor="#E4F0E5" />
+                    <Label Text="Температура воздуха" FontSize="13" TextColor="#A9B9AA" VerticalOptions="Center" />
+                    <Label x:Name="TemperatureLabel" Grid.Column="1" Text="— °C" FontSize="17" FontAttributes="Bold" TextColor="#E4F0E5" />
+                </Grid>
+            </Border>
+            <Border BackgroundColor="#1B261E" Stroke="#2C3B30" StrokeShape="RoundRectangle 10" Padding="12">
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="Влажность воздуха" FontSize="13" TextColor="#A9B9AA" VerticalOptions="Center" />
+                    <Label x:Name="AirHumidityLabel" Grid.Column="1" Text="— %" FontSize="17" FontAttributes="Bold" TextColor="#E4F0E5" />
+                </Grid>
+            </Border>
+            <Border BackgroundColor="#1B261E" Stroke="#2C3B30" StrokeShape="RoundRectangle 10" Padding="12">
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="Влажность почвы" FontSize="13" TextColor="#A9B9AA" VerticalOptions="Center" />
+                    <Label x:Name="SoilMoistureLabel" Grid.Column="1" Text="— %" FontSize="17" FontAttributes="Bold" TextColor="#E4F0E5" />
+                </Grid>
+            </Border>
+            <Border BackgroundColor="#1B261E" Stroke="#2C3B30" StrokeShape="RoundRectangle 10" Padding="12">
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="Движение" FontSize="13" TextColor="#A9B9AA" VerticalOptions="Center" />
+                    <Label x:Name="MotionLabel" Grid.Column="1" Text="Нет" FontSize="17" FontAttributes="Bold" TextColor="#E4F0E5" />
                 </Grid>
             </Border>
 
-            <!-- Влажность воздуха -->
-            <Border BackgroundColor="#1B261E" Stroke="#2C3B30"
-                    StrokeShape="RoundRectangle 10" Padding="12">
-                <Grid ColumnDefinitions="*,Auto">
-                    <Label Text="Влажность воздуха" FontSize="13"
-                           TextColor="#A9B9AA" VerticalOptions="Center" />
-                    <Label x:Name="AirHumidityLabel" Grid.Column="1"
-                           Text="58 %" FontSize="17"
-                           FontAttributes="Bold" TextColor="#E4F0E5" />
-                </Grid>
-            </Border>
-
-            <!-- Влажность почвы -->
-            <Border BackgroundColor="#1B261E" Stroke="#2C3B30"
-                    StrokeShape="RoundRectangle 10" Padding="12">
-                <Grid ColumnDefinitions="*,Auto">
-                    <Label Text="Влажность почвы" FontSize="13"
-                           TextColor="#A9B9AA" VerticalOptions="Center" />
-                    <Label x:Name="SoilMoistureLabel" Grid.Column="1"
-                           Text="42 %" FontSize="17"
-                           FontAttributes="Bold" TextColor="#E4F0E5" />
-                </Grid>
-            </Border>
-
-            <!-- Уровень воды -->
-            <Border BackgroundColor="#1B261E" Stroke="#2C3B30"
-                    StrokeShape="RoundRectangle 10" Padding="12">
-                <Grid ColumnDefinitions="*,Auto">
-                    <Label Text="Уровень воды" FontSize="13"
-                           TextColor="#A9B9AA" VerticalOptions="Center" />
-                    <Label x:Name="WaterLevelLabel" Grid.Column="1"
-                           Text="75 %" FontSize="17"
-                           FontAttributes="Bold" TextColor="#E4F0E5" />
-                </Grid>
-            </Border>
-
-            <!-- pH -->
-            <Border BackgroundColor="#1B261E" Stroke="#2C3B30"
-                    StrokeShape="RoundRectangle 10" Padding="12">
-                <Grid ColumnDefinitions="*,Auto">
-                    <Label Text="Кислотность почвы (pH)" FontSize="13"
-                           TextColor="#A9B9AA" VerticalOptions="Center" />
-                    <Label x:Name="SoilPhLabel" Grid.Column="1"
-                           Text="6,5" FontSize="17"
-                           FontAttributes="Bold" TextColor="#E4F0E5" />
-                </Grid>
-            </Border>
-
-            <Label
-                Text="Полив"
-                FontSize="19"
-                FontAttributes="Bold"
-                TextColor="#E4F0E5"
-                Margin="0,4,0,0" />
-
-            <Border
-                BackgroundColor="#1B261E"
-                Stroke="#2C3B30"
-                StrokeShape="RoundRectangle 10"
-                Padding="12">
-
+            <Label Text="Управление" FontSize="19" FontAttributes="Bold"
+                   TextColor="#E4F0E5" Margin="0,4,0,0" />
+            <Border BackgroundColor="#1B261E" Stroke="#2C3B30" StrokeShape="RoundRectangle 10" Padding="12">
                 <VerticalStackLayout Spacing="8">
-                    <Label
-                        x:Name="PumpStatusLabel"
-                        Text="Насос выключен"
-                        FontSize="13"
-                        TextColor="#A9B9AA"
-                        HorizontalOptions="Center" />
-
-                    <Button
-                        x:Name="PumpButton"
-                        Text="Включить полив"
-                        FontSize="15"
-                        FontAttributes="Bold"
-                        TextColor="#FFFFFF"
-                        BackgroundColor="#347A46"
-                        CornerRadius="10"
-                        HeightRequest="44"
-                        Clicked="OnPumpClicked" />
+                    <Label x:Name="PumpStatusLabel" Text="Насос выключен" FontSize="13"
+                           TextColor="#A9B9AA" HorizontalOptions="Center" />
+                    <Button x:Name="PumpButton" Text="Включить полив" FontSize="15"
+                            FontAttributes="Bold" TextColor="White" BackgroundColor="#347A46"
+                            CornerRadius="10" HeightRequest="44" Clicked="OnPumpClicked" />
+                </VerticalStackLayout>
+            </Border>
+            <Border BackgroundColor="#1B261E" Stroke="#2C3B30" StrokeShape="RoundRectangle 10" Padding="12">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Фитолента" FontSize="13" TextColor="#A9B9AA" />
+                    <Label x:Name="LampStatusLabel" Text="Выключена" FontSize="14"
+                           TextColor="#A9B9AA" HorizontalOptions="Center" />
+                    <Button x:Name="LampButton" Text="Включить фитоленту" FontSize="15"
+                            FontAttributes="Bold" TextColor="White" BackgroundColor="#347A46"
+                            CornerRadius="10" HeightRequest="44" Clicked="OnLampClicked" />
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Яркость" FontSize="13" TextColor="#A9B9AA" VerticalOptions="Center" />
+                        <Label x:Name="BrightnessLabel" Grid.Column="1" Text="100 %"
+                               FontSize="13" TextColor="#E4F0E5" />
+                    </Grid>
+                    <Slider x:Name="BrightnessSlider" Minimum="0" Maximum="100" Value="100"
+                            MinimumTrackColor="#65C879" MaximumTrackColor="#405044"
+                            ThumbColor="#B9E6BF" ValueChanged="OnBrightnessChanged"
+                            DragCompleted="OnBrightnessDragCompleted" />
                 </VerticalStackLayout>
             </Border>
 
+            <Label x:Name="LastUpdateLabel" Text="Ожидание данных…" FontSize="11"
+                   TextColor="#718174" HorizontalOptions="Center" Margin="0,2,0,8" />
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>
