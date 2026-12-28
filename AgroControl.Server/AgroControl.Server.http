@@ -1,0 +1,6 @@
+@AgroControl.Server_HostAddress = http://localhost:5228
+
+GET {{AgroControl.Server_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
