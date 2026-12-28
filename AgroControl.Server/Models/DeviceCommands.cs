@@ -1,8 +1,15 @@
-﻿namespace AgroControl.Server.Models;
+namespace AgroControl.Server.Models;
 
-public class DeviceCommands
+public sealed class DeviceCommands
 {
     public bool PumpOn { get; set; }
     public bool LampOn { get; set; }
     public int LampBrightness { get; set; } = 100;
+
+    public DeviceCommands Copy() => new()
+    {
+        PumpOn = PumpOn,
+        LampOn = LampOn,
+        LampBrightness = LampBrightness
+    };
 }

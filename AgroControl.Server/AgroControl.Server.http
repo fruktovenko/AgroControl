@@ -1,6 +1,32 @@
-@AgroControl.Server_HostAddress = http://localhost:5228
+@AgroControlServer = http://localhost:5000
 
-GET {{AgroControl.Server_HostAddress}}/weatherforecast/
-Accept: application/json
+GET {{AgroControlServer}}/api/health
 
 ###
+GET {{AgroControlServer}}/api/state
+
+###
+GET {{AgroControlServer}}/api/commands
+
+###
+POST {{AgroControlServer}}/api/pump?on=1
+
+###
+POST {{AgroControlServer}}/api/lamp?on=1&brightness=65
+
+###
+POST {{AgroControlServer}}/api/lamp/brightness?value=40
+
+###
+POST {{AgroControlServer}}/api/state
+Content-Type: application/json
+
+{
+  "temperature": 24.5,
+  "airHumidity": 58.2,
+  "soilMoisture": 42.0,
+  "soilRaw": 1840,
+  "motion": false,
+  "pumpOn": false,
+  "lampOn": true
+}
